@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raspadinha DPSport</title>
+    <link rel="icon" type="image/png" href="futebol_icon.png"> <!-- Adicione um ícone de futebol se tiver -->
+    <style>
+        /* Importando as fontes */
+        @import url('https://fonts.googleapis.com/css2?family=Nosifier&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        :root {
+            --background-dark: #1a1a1a;
+            --card-dark: #2a2a2a;
+            --halloween-orange: #ff6600;
+            --spooky-green: #7CFC00;
+            --text-light: #f5f5f5;
+            --pumpkin-orange: #FF7518;
+            --soccer-green: #008000;
+            --soccer-white: #ededed;
+            --dark-purple: #330033;
+        }
+
+        body {
+            background-color: #000;
+            background-image: url('fundo.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px; /* Padding menor para celular */
+            box-sizing: border-box;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #ghost-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ghost {
+            position: absolute;
+            opacity: 0;
+            animation: floatAndFade 10s linear forwards;
+            filter: drop-shadow(0 0 15px rgba(200, 200, 255, 0.7));
+            width: 60px;
+            height: auto;
+        }
+
+        @keyframes floatAndFade {
+            0% { opacity: 0; transform: translateY(100vh) scale(0.8); }
+            10% { opacity: 0.8; transform: translateY(70vh) scale(1); }
+            90% { opacity: 0.8; transform: translateY(30vh) scale(1); }
+            100% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%; /* Ocupa toda a largura disponível */
+            max-width: 500px; /* Mantém o máximo para telas grandes */
+        }
+
+        .container {
+            width: 100%;
+            background: linear-gradient(145deg, rgba(26, 26, 26, 0.95), rgba(42, 42, 42, 0.95));
+            backdrop-filter: blur(8px);
+            border-radius: 25px;
+            padding: 2rem; /* Padding ajustável */
+            border: 4px solid var(--halloween-orange);
+            box-shadow: 0 0 40px rgba(255, 102, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.4);
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before, .container::after {
+            content: '';
+            position: absolute;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            z-index: -1;
+            background-size: contain; /* Garante que a imagem se ajuste ao tamanho */
+        }
+
+        .container::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/><path d="M50 5 L50 95 M5 50 L95 50" stroke="white" stroke-width="2"/></svg>');
+            width: 100px; height: 100px; /* Tamanho ajustado para celular */
+            top: -15px; left: -15px;
+            transform: rotate(-30deg);
+        }
+
+        .container::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="5"/><path d="M50 5 L50 95 M5 50 L95 50" stroke="white" stroke-width="2"/></svg>');
+            width: 100px; height: 100px; /* Tamanho ajustado para celular */
+            bottom: -15px; right: -15px;
+            transform: rotate(150deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .title {
+            font-family: 'Creepster', cursive;
+            font-size: 3.2rem; /* Tamanho ajustado para celular */
+            letter-spacing: 2px;
+            color: var(--pumpkin-orange);
+            text-shadow: 4px 4px #000, 0 0 25px var(--halloween-orange);
+            margin: 0 0 1.5rem 0; /* Margem ajustada */
+            line-height: 1.1;
+        }
+        
+        .scratch-area {
+            position: relative;
+            width: 90%; /* Largura ajustada para celular */
+            max-width: 400px; /* Limite máximo */
+            padding-top: 55%;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewport="0 0 100 100" style="fill:black;font-size:32px;"><text y="70%">⚽</text></svg>') 24 24, auto;
+            border: 3px dashed var(--spooky-green);
+            box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.5), 0 0 15px rgba(0, 255, 0, 0.3);
+            touch-action: none;
+        }
+
+        .prize-text {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(45deg, var(--dark-purple), var(--card-dark));
+            border: 2px solid var(--spooky-green);
+            box-sizing: border-box;
+            color: var(--spooky-green);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.6rem; /* Tamanho ajustado para celular */
+            font-weight: 700;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out, transform 0.4s ease, color 0.4s;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(124, 252, 0, 0.7);
+        }
+
+        .prize-text.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .prize-text.win {
+            animation: prizeWinAnimation 1.5s forwards cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            color: #FFD700;
+            text-shadow: 0 0 25px #FFD700, 0 0 10px rgba(255, 215, 0, 0.8);
+            background: linear-gradient(45deg, #4b0082, #8a2be2);
+            border-color: #FFD700;
+        }
+        .prize-text.lose {
+            animation: prizeLoseAnimation 0.8s forwards;
+            color: #ff3b3b;
+            text-shadow: 0 0 15px rgba(255, 59, 59, 0.7);
+            background: linear-gradient(45deg, #333, #111);
+            border-color: #ff3b3b;
+        }
+        
+        @keyframes prizeWinAnimation {
+            0% { transform: scale(0.5) rotateY(90deg); opacity: 0; }
+            50% { transform: scale(1.1) rotateY(-10deg); opacity: 1; }
+            75% { transform: scale(0.95) rotateY(5deg); }
+            100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+        }
+        @keyframes prizeLoseAnimation {
+            0%, 100% { transform: translateX(0) scale(1); opacity: 1;}
+            20% { transform: translateX(-15px) scale(1.05); }
+            40% { transform: translateX(15px) scale(1.05); }
+            60% { transform: translateX(-15px) scale(1.05); }
+            80% { transform: translateX(15px) scale(1.05); }
+        }
+
+        #scratch-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px; height: 20px;
+            top: -20px; opacity: 0;
+            animation: fall 6s linear forwards;
+            z-index: 100;
+            border-radius: 2px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(1080deg) scale(1.2); opacity: 0; }
+        }
+
+        #game-over-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95); /* Fundo mais escuro para o overlay */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: var(--text-light);
+            font-family: 'Creepster', cursive;
+            font-size: 2.5rem; /* Tamanho ajustado para celular */
+            text-shadow: 2px 2px #000, 0 0 20px var(--halloween-orange);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        #game-over-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #game-over-overlay h2 {
+            font-size: 4rem; /* Tamanho ajustado para celular */
+            color: var(--pumpkin-orange);
+            margin-bottom: 15px;
+        }
+
+        #game-over-overlay p {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.3rem; /* Tamanho ajustado para celular */
+            color: var(--spooky-green);
+        }
+
+        .scratch-area:hover {
+            box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.7), 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        /* MEDIA QUERIES PARA RESPONSIVIDADE EM TELAS MENORES */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.8rem; /* Título menor em tablets */
+                margin-bottom: 1rem;
+            }
+            .prize-text {
+                font-size: 1.4rem; /* Prêmio menor em tablets */
+            }
+            .scratch-area {
+                width: 95%; /* Ocupa mais espaço em telas menores */
+                max-width: 350px; /* Limite ajustado */
+            }
+            .container {
+                padding: 1.5rem; /* Padding menor */
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px; /* Padding mínimo no corpo */
+            }
+            .title {
+                font-size: 2.2rem; /* Título ainda menor em celulares */
+                line-height: 1;
+            }
+            .prize-text {
+                font-size: 1.2rem; /* Prêmio ainda menor em celulares */
+                padding: 8px;
+            }
+            .scratch-area {
+                width: 100%; /* Ocupa a largura total disponível */
+                margin: 15px auto;
+            }
+            .container {
+                border-radius: 15px; /* Bordas menos arredondadas */
+                padding: 1rem; /* Padding menor */
+            }
+            #game-over-overlay h2 {
+                font-size: 3rem;
+            }
+            #game-over-overlay p {
+                font-size: 1rem;
+            }
+            .ghost {
+                width: 45px; /* Fantasmas menores em telas pequenas */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="ghost-container"></div>
+    <div class="main-content">
+        <div class="container">
+            <h1 class="title">RASPADINHA <br> DPSPORT</h1>
+            <div class="scratch-area" id="scratch-card">
+                <div class="prize-text" id="prize-display"></div>
+                <canvas id="scratch-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-over-overlay">
+        <h2>FIM DE JOGO!</h2>
+        <p>A sorte não está do seu lado. Tente novamente!</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('scratch-canvas');
+            const ctx = canvas.getContext('2d');
+            const prizeDisplay = document.getElementById('prize-display');
+            const scratchCard = document.getElementById('scratch-card');
+            const ghostContainer = document.getElementById('ghost-container');
+            const gameOverOverlay = document.getElementById('game-over-overlay');
+
+            const prizePool = [
+                ...Array(70).fill("TENTE NOVAMENTE!"),
+                ...Array(25).fill("PRÊMIO! VOCÊ GANHOU R$ 2,00!"),
+                ...Array(5).fill("PRÊMIO RARO! VOCÊ GANHOU R$ 5,00!"),
+            ];
+
+            let isDrawing = false;
+            let isRevealed = false;
+            let currentPrize = "";
+            let hasPlayedThisSession = false; // Controla apenas para a sessão atual, sem localStorage
+
+            function resizeCanvas() {
+                const rect = scratchCard.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                if (!isRevealed) {
+                    drawScratchCover();
+                }
+            }
+            
+            function drawScratchCover() {
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--halloween-orange').trim();
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                const pattern = new Image();
+                pattern.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><rect x="0" y="0" width="50" height="50" fill="transparent"/><path d="M0 25h50M25 0v50" stroke="rgba(0,0,0,0.2)" stroke-width="1"/></svg>';
+                pattern.onload = () => {
+                    const bgPattern = ctx.createPattern(pattern, 'repeat');
+                    ctx.fillStyle = bgPattern;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+                    ctx.font = `bold ${canvas.width / 10}px Nosifier`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('RASPE AQUI!', canvas.width / 2, canvas.height / 2);
+                };
+                 if (pattern.complete) {
+                    const bgPattern = ctx.createPattern(pattern, 'repeat');
+                    ctx.fillStyle = bgPattern;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+                    ctx.font = `bold ${canvas.width / 10}px Nosifier`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('RASPE AQUI!', canvas.width / 2, canvas.height / 2);
+                }
+            }
+
+            function setupScratchCard() {
+                if (hasPlayedThisSession) {
+                    showGameOverOverlay(); // Se já jogou nesta sessão, mostra o overlay
+                    return;
+                }
+
+                isRevealed = false;
+                canvas.style.opacity = 1;
+                prizeDisplay.classList.remove('visible', 'win', 'lose');
+                prizeDisplay.style.opacity = '0';
+                selectPrize();
+                drawScratchCover();
+            }
+            
+            function selectPrize() {
+                const randomIndex = Math.floor(Math.random() * prizePool.length);
+                currentPrize = prizePool[randomIndex];
+                prizeDisplay.textContent = currentPrize;
+            }
+            
+            function launchConfetti() {
+                const colors = ['var(--halloween-orange)', 'var(--spooky-green)', '#fff', 'var(--pumpkin-orange)', '#FFD700'];
+                for(let i = 0; i < 70; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.classList.add('confetti');
+                        confetti.style.left = Math.random() * 100 + 'vw';
+                        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.animationDelay = Math.random() * -4 + 's';
+                        confetti.style.transform = `scale(${0.5 + Math.random() * 0.5})`;
+                        document.body.appendChild(confetti);
+                        confetti.addEventListener('animationend', () => confetti.remove());
+                    }, i * 15);
+                }
+            }
+
+            function spawnGhost() {
+                if (document.querySelectorAll('.ghost').length >= 4) {
+                    return;
+                }
+                const ghost = document.createElement('img');
+                ghost.src = 'fantasma.png';
+                ghost.classList.add('ghost');
+                ghost.style.left = Math.random() * 90 + 'vw';
+                ghost.style.top = Math.random() * 70 + 'vh';
+                ghost.style.animationDuration = (Math.random() * 6 + 7) + 's';
+                ghost.style.animationDelay = (Math.random() * -5) + 's';
+                ghostContainer.appendChild(ghost);
+            }
+
+            function getPointerPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.clientX || e.touches[0].clientX;
+                const clientY = e.clientY || e.touches[0].clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+            
+            function scratch(x, y) {
+                if(isRevealed || hasPlayedThisSession) return;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, canvas.width / 12, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+
+            function checkRevealPercentage() {
+                if (isRevealed || hasPlayedThisSession) return;
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const pixels = imageData.data;
+                let transparentPixels = 0;
+                
+                for (let i = 3; i < pixels.length; i += 4) {
+                    if (pixels[i] === 0) {
+                        transparentPixels++;
+                    }
+                }
+                
+                const totalPixels = canvas.width * canvas.height;
+                const percentage = (transparentPixels / totalPixels) * 100;
+                
+                if (percentage > 65) {
+                    isRevealed = true;
+                    canvas.style.opacity = 0;
+                    
+                    prizeDisplay.classList.add('visible');
+                    if (currentPrize.includes("PRÊMIO")) {
+                        prizeDisplay.classList.add('win');
+                        launchConfetti();
+                    } else {
+                        prizeDisplay.classList.add('lose');
+                    }
+
+                    // Marca que o usuário jogou nesta sessão (sem salvar no localStorage)
+                    hasPlayedThisSession = true;
+                    
+                    // Mostra o overlay de fim de jogo após um pequeno delay
+                    setTimeout(showGameOverOverlay, 2000);
+                }
+            }
+
+            function showGameOverOverlay() {
+                gameOverOverlay.classList.add('visible');
+                scratchCard.style.pointerEvents = 'none'; // Desabilita a raspagem
+            }
+
+            function startDrawing(e) { 
+                if (hasPlayedThisSession) return;
+                isDrawing = true; 
+                scratch(getPointerPos(e).x, getPointerPos(e).y);
+            }
+            
+            function stopDrawing() { 
+                if (isDrawing) { 
+                    isDrawing = false; 
+                    checkRevealPercentage();
+                }
+            }
+
+            function draw(e) {
+                if (!isDrawing || hasPlayedThisSession) return;
+                e.preventDefault();
+                scratch(getPointerPos(e).x, getPointerPos(e).y);
+            }
+            
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseleave', stopDrawing);
+
+            canvas.addEventListener('touchstart', startDrawing, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            canvas.addEventListener('touchend', stopDrawing);
+
+            function init() {
+                resizeCanvas();
+                setupScratchCard();
+            }
+            
+            window.addEventListener('resize', init);
+            init();
+
+            setInterval(spawnGhost, 3000);
+        });
+    </script>
+</body>
+</html>
